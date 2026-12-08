@@ -24,6 +24,30 @@
           "value": "确定在恰好五个底图顶点上实现入邻点与出邻点标号和相等所需的最少六环数。"
         }
       },
+      "review": {
+        "boundary_cases": "Exactly five distinct active magnitudes force n≥5 and p>0. The half-open cycle indexing wraps modulo six. Edgeless bases are admissible.",
+        "correspondence": {
+          "conclusion": "The attained least feasible cycle count is four.",
+          "correspondence": "The weight magnitudes identify base labels. The equality of actual ornament label sums at opposite signs is equivalent to DDM balance on those base labels. IsLeast encodes attainment and the universal lower bound.",
+          "definitions": "Definitions 1.1–1.2 and 1.4–1.5 supply consecutive DDM labelings, unshifted weighted sum and attachment vertices.",
+          "hypotheses": "The cycles are directed, vertex-disjoint and have common length six. The finite base has a specified consecutive DDM labeling. The combined labeling extends the base labeling and has exactly five distinct attachment vertices.",
+          "reviewer": "site-review-RUvzbAD4QVSTwg_Om3DY0-8lE3ntQeLhyl4qArjvfbI",
+          "scope": "The fixed-length and fixed-attachment specialization of Question 1.9. Question 1.10 minimizes the common length at fixed count and number of attachments.",
+          "source_statement": "Aceska, Lort, Ripperger and Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, Question 1.9, p. 4, with L=6 and s=5."
+        },
+        "dependencies": "Definitions 1.1–1.2 and 1.4–1.5, Theorem 1.7, Question 1.9, and TrureTuring’s pinned weighted-sum correspondence and fiveNode_sixCycle_minimum_count.",
+        "domains": "Natural base order and cycle count, Fin p × Fin 6 for ornament vertices, and integer labels and weights.",
+        "evidence": {
+          "audit_sha256": "3658e14ba922360cad831583f4959be323efc60e77b9cecf040a969b765c0fc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21109ce19bfa84a811dd7bd9639c7115a3392ee7512e7802ff1ab2324f9b0198"
+        },
+        "nonvacuity": "The pinned witness has n=5 and p=4. At each magnitude the two sign classes also have equal cardinality, so uniform translation of ornament labels gives a witness on any eligible base of order at least five.",
+        "preparer": "site-publication-d8a6a5f08fbb2826b54f0d5bf4104cf2f51c431c",
+        "reviewer": "site-review-RUvzbAD4QVSTwg_Om3DY0-8lE3ntQeLhyl4qArjvfbI",
+        "source_sha256": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f",
+        "target_digest": "82796b73494a41ce306e8890f1d7f85b05d118cd5d2246c26e284367f528fea6"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "d8a6a5f08fbb2826b54f0d5bf4104cf2f51c431c",
         "sha256": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82796b73494a41ce306e8890f1d7f85b05d118cd5d2246c26e284367f528fea6"
     }
   }

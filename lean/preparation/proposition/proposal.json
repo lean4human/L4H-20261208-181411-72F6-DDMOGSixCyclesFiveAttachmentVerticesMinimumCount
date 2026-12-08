@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The cycles are disjoint from the base and their vertices are labeled bijectively by $n+1,\\ldots,n+6p$.",
+      "id": "cycles-and-labels",
+      "lean_fragment": "Set.BijOn offset Set.univ\n      (Set.Icc (1 : ℤ) (Fintype.card (DDMOGFiveAttachmentSixCycles.Position p) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The internal weight of a cycle vertex is its predecessor label minus its successor label.",
+      "id": "weight-and-attachment",
+      "lean_fragment": "offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, there are exactly five distinct positive weight magnitudes $a\\le n$, and at each such $a$ the sums of the actual ornament labels in the classes of weights $+a$ and $-a$ agree.",
+      "id": "five-balanced-classes",
+      "lean_fragment": "(DDMOGFiveAttachmentSixCycles.attachmentLabels offset).card = 5 ∧\n    ∀ a ∈ DDMOGFiveAttachmentSixCycles.attachmentLabels offset,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the least feasible count is $4$ by showing that $4$ is feasible and every feasible count $p$ satisfies $p\\ge 4$.",
+      "id": "sharp-minimum",
+      "lean_fragment": "IsLeast DDMOGFiveAttachmentSixCycles.feasibleCounts 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d8a6a5f08fbb2826b54f0d5bf4104cf2f51c431c",
+  "reading": {
+    "en": {
+      "contribution": "Four directed six-cycles attain the minimum. The target records an admissible attachment and a sharp lower bound across all eligible base orders and labelings.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.9 in arXiv:2611.10196v1. The exact length-six, five-attachment result is due to TrureTuring contributors and is fixed at b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+      "motivation": "Question 1.9 asks how many directed cycles of a given length are needed to form an ornament with a given number of attachment vertices. At length six and five attachments, the paper’s earlier four-cycle construction is outside its stated length range.",
+      "statement": "In Question 1.9, take the common cycle length $L=6$ and the number of attachment vertices $s=5$. Call a positive integer $p$ feasible if $p$ vertex-disjoint directed six-cycles form an ornament with exactly five attachment vertices on some finite difference distance magic oriented base. Prove that the least feasible count is $4$ by showing that $4$ is feasible and every feasible count $p$ satisfies $p\\ge 4$.",
+      "title": "Minimum number of directed six-cycles for an ornament with five attachment vertices"
+    },
+    "zh": {
+      "contribution": "四个有向六环达到最小值。冻结命题同时要求给出可行构造，并对所有允许的底图阶与标号证明下界。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 在 arXiv:2611.10196v1 提出第 1.9 问。六环五连接点的确切结果由 TrureTuring 贡献者证明，固定提交为 b89bb4cfce96ac716857dc8d6ff588befbf65ffd。",
+      "motivation": "第 1.9 问询问在给定共同环长和连接点数时构成饰件所需的最少有向环数。先前的四环构造在五连接点时要求共同环长至少为 7。",
+      "statement": "在问题 1.9 中固定共同环长 $L=6$，连接点数 $s=5$。若 $p$ 个顶点互不相交的有向六环能在某个有限差分距离魔术有向底图上构成恰有五个连接点的饰件，则称正整数 $p$ 可行。证明最小可行环数为 $4$，即 $4$ 可行，且每个可行的 $p$ 均满足 $p\\ge 4$。",
+      "title": "五连接点饰件所需的最少有向六环数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181411-72F6-DDMOGSixCyclesFiveAttachmentVerticesMinimumCount",
+  "review_scope": {
+    "boundary_cases": "Exactly five distinct active magnitudes force n≥5 and p>0. The half-open cycle indexing wraps modulo six. Edgeless bases are admissible.",
+    "correspondence": {
+      "conclusion": "The attained least feasible cycle count is four.",
+      "correspondence": "The weight magnitudes identify base labels. The equality of actual ornament label sums at opposite signs is equivalent to DDM balance on those base labels. IsLeast encodes attainment and the universal lower bound.",
+      "definitions": "Definitions 1.1–1.2 and 1.4–1.5 supply consecutive DDM labelings, unshifted weighted sum and attachment vertices.",
+      "hypotheses": "The cycles are directed, vertex-disjoint and have common length six. The finite base has a specified consecutive DDM labeling. The combined labeling extends the base labeling and has exactly five distinct attachment vertices.",
+      "reviewer": "site-review-RUvzbAD4QVSTwg_Om3DY0-8lE3ntQeLhyl4qArjvfbI",
+      "scope": "The fixed-length and fixed-attachment specialization of Question 1.9. Question 1.10 minimizes the common length at fixed count and number of attachments.",
+      "source_statement": "Aceska, Lort, Ripperger and Wilcher, Questions of minimality for DDMOGs and cycle ornaments, arXiv:2611.10196v1, 6 November 2026, §1.2, Question 1.9, p. 4, with L=6 and s=5."
+    },
+    "dependencies": "Definitions 1.1–1.2 and 1.4–1.5, Theorem 1.7, Question 1.9, and TrureTuring’s pinned weighted-sum correspondence and fiveNode_sixCycle_minimum_count.",
+    "domains": "Natural base order and cycle count, Fin p × Fin 6 for ornament vertices, and integer labels and weights.",
+    "nonvacuity": "The pinned witness has n=5 and p=4. At each magnitude the two sign classes also have equal cardinality, so uniform translation of ornament labels gives a witness on any eligible base of order at least five.",
+    "preparer": "site-publication-d8a6a5f08fbb2826b54f0d5bf4104cf2f51c431c",
+    "reviewer": "site-review-RUvzbAD4QVSTwg_Om3DY0-8lE3ntQeLhyl4qArjvfbI",
+    "source_sha256": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f",
+    "target_digest": "82796b73494a41ce306e8890f1d7f85b05d118cd5d2246c26e284367f528fea6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, Question 1.9 at L = 6 and s = 5, PDF p. 4. Definitions 1.4–1.5 specify the unshifted weighted sum.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher pose Question 1.9. Their Theorem 1.6 and Table 1 credit Aceska, Lort and Ripperger with a four-cycle construction at five attachment vertices for 7 ≤ L ≤ n + 3. Theorem 2.1 and Figure 9 give a two-cycle construction at L = 6 with three attachment vertices. TrureTuring's fiveNode_sixCycle_minimum_count gives attainment and the sharp lower bound for L = 6 and s = 5 at revision b89bb4cfce96ac716857dc8d6ff588befbf65ffd.",
+    "revision": "d8a6a5f08fbb2826b54f0d5bf4104cf2f51c431c",
+    "sha256": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f"
+  },
+  "source_digest": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f",
+  "sources": {
+    "README.md": {
+      "sha256": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev DDMOGFiveAttachmentSixCycles.Position (p : ℕ) := Fin p × Fin 6\n\n/-- Internal weight is the predecessor label minus the successor label.\nThe base order added to both offsets cancels. -/\ndef DDMOGFiveAttachmentSixCycles.weight {p : ℕ}\n    (offset : DDMOGFiveAttachmentSixCycles.Position p → ℤ)\n    (x : DDMOGFiveAttachmentSixCycles.Position p) : ℤ :=\n  offset (x.1, x.2 - 1) - offset (x.1, x.2 + 1)\n\n/-- Each distinct positive magnitude is the label of one attachment vertex. -/\ndef DDMOGFiveAttachmentSixCycles.attachmentLabels {p : ℕ}\n    (offset : DDMOGFiveAttachmentSixCycles.Position p → ℤ) : Finset ℤ :=\n  (Finset.univ.image fun x => |DDMOGFiveAttachmentSixCycles.weight offset x|).erase 0\n\n/-- Sum the actual ornament labels of vertices with internal weight a. -/\ndef DDMOGFiveAttachmentSixCycles.labelSum {p : ℕ} (n : ℕ)\n    (offset : DDMOGFiveAttachmentSixCycles.Position p → ℤ) (a : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => DDMOGFiveAttachmentSixCycles.weight offset x = a),\n    ((n : ℤ) + offset x)\n\n/-- The unshifted weighted sum is feasible on some base of order n exactly\nwhen there are five active magnitudes, all within the base label range,\nand the signed label sums balance at each of them. -/\ndef DDMOGFiveAttachmentSixCycles.feasibleCounts : Set ℕ :=\n  {p | ∃ (n : ℕ) (offset : DDMOGFiveAttachmentSixCycles.Position p → ℤ),\n    Set.BijOn offset Set.univ\n      (Set.Icc (1 : ℤ) (Fintype.card (DDMOGFiveAttachmentSixCycles.Position p) : ℤ)) ∧\n    (DDMOGFiveAttachmentSixCycles.attachmentLabels offset).card = 5 ∧\n    ∀ a ∈ DDMOGFiveAttachmentSixCycles.attachmentLabels offset,\n      a ≤ (n : ℤ) ∧\n        DDMOGFiveAttachmentSixCycles.labelSum n offset a =\n          DDMOGFiveAttachmentSixCycles.labelSum n offset (-a)}\n\n/-- Question 1.9 at L = 6 and s = 5, with both attainment and the lower bound. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast DDMOGFiveAttachmentSixCycles.feasibleCounts 4\n",
+    "state": "preparing",
+    "target_digest": "82796b73494a41ce306e8890f1d7f85b05d118cd5d2246c26e284367f528fea6"
+  },
+  "target_id": "proposition"
+}

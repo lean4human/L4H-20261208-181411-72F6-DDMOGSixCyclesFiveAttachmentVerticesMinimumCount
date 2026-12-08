@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty cycle carrier gives zero active magnitudes, so p=0 is infeasible.",
+      "clause": "cycles-and-labels",
+      "conclusion": "All p directed cycles and the base have disjoint carriers and label sets.",
+      "definitions": "Fin p indexes components and Fin 6 indexes the vertices cyclically. Adding n to each offset gives each actual label from n+1 through n+6p once.",
+      "dependencies": "Definitions 1.1–1.2, 1.4–1.5 and Question 1.9.",
+      "hypotheses": "The base has a specified DDM labeling by 1 through n. An edgeless base with these labels is permitted and realizes any allowed n.",
+      "nonvacuity": "The four-cycle example has base labels 1 through 5 and ornament labels 6 through 29.",
+      "quantifiers": "For a given count p, feasibility quantifies over the base order n and one bijection of the cycle positions.",
+      "scope_and_credit": "This is the specialization with L=6 from Aceska, Lort, Ripperger and Wilcher.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Predecessor and successor wrap at the first and last positions. Zero contributes no cross arc.",
+      "clause": "weight-and-attachment",
+      "conclusion": "The cross arc cancels the ornament vertex weight, and distinct positive magnitudes give distinct attachment vertices.",
+      "definitions": "Fin 6 predecessor and successor are cyclic. The base order cancels in the difference. Weight +a gives an arc to base label a and weight −a gives the reverse.",
+      "dependencies": "Definition 1.1, Definition 1.4 and attachmentLabels in the frozen file.",
+      "hypotheses": "The join is at shift zero. Base labels are positive and distinct, and a nonzero magnitude must be at most n.",
+      "nonvacuity": "The witness uses exactly the magnitudes 1 through 5.",
+      "quantifiers": "The internal weight is computed at every position in each of the p copies.",
+      "scope_and_credit": "The unshifted weighted sum is the one in Definition 1.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inactive base labels already have weight zero. Values equal to n are included.",
+      "clause": "five-balanced-classes",
+      "conclusion": "The five-magnitude and equality conditions give exactly five distinct attachment vertices and preserve the DDM condition in both directions.",
+      "definitions": "The sum uses n plus the offset at each position. At the matching base vertex, the contribution is the positive sign sum minus the negative sign sum.",
+      "dependencies": "Definitions 1.1–1.2 and 1.4–1.5, Theorem 1.7 and the pinned weighted-sum correspondence.",
+      "hypotheses": "A base DDM labeling has constant zero. The combined consecutive labeling also has magic constant zero if it is DDM.",
+      "nonvacuity": "At magnitudes 1 through 5 the common side sums in the witness are 75, 47, 47, 19 and 22.",
+      "quantifiers": "For every active magnitude both the bound by n and equality of the two sign sums are required.",
+      "scope_and_credit": "The authors’ criterion is applied to the original cycle-based weighted sum of Question 1.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five positive balanced classes need at least fifteen ornament vertices. For p=3 all eighteen labels sum to the odd integer 18n+171, which contradicts signed balance.",
+      "clause": "sharp-minimum",
+      "conclusion": "Four belongs to the feasible set, and every member of that set is at least four.",
+      "definitions": "IsLeast conjoins membership of four with a lower bound on the entire feasible set.",
+      "dependencies": "Question 1.9 and the fixed TrureTuring theorem fiveNode_sixCycle_minimum_count.",
+      "hypotheses": "The common cycle length is six and the number of attachment vertices is five.",
+      "nonvacuity": "Four six-cycles attach to the edgeless base of order five and give a 29-vertex DDMOG.",
+      "quantifiers": "One witness is required at p=4, and every feasible count on any eligible base must be at least four.",
+      "scope_and_credit": "The four arXiv authors pose the general question. TrureTuring settles this parameter pair in the cited fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21109ce19bfa84a811dd7bd9639c7115a3392ee7512e7802ff1ab2324f9b0198",
+  "repository": "lean4human/L4H-20261208-181411-72F6-DDMOGSixCyclesFiveAttachmentVerticesMinimumCount",
+  "reviewer_operation": "site-review-RUvzbAD4QVSTwg_Om3DY0-8lE3ntQeLhyl4qArjvfbI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed four-author preprint asks for the minimum p in Question 1.9. This specialization takes L=6 and s=5 under Definition 1.5. Theorem 1.6 and Table 1 place the earlier four-cycle construction for s=5 at L≥7. Theorem 2.1 and Figure 9 give s=3 at L=6. Each cross arc in Definition 1.4 cancels an ornament weight and contributes its actual label with the corresponding sign at the base. Consequently the balance model is exact on an arbitrary eligible base and its witnesses can be realized on an edgeless base. The registered proposition states both feasibility of four and minimality. The pinned upstream theorem proves both.",
+  "source_digest": "a7ecf3fd1d7dc814aa2047ec22954244b8b08ef34da3a05b784b3767f8e5782f",
+  "target_id": "proposition"
+}
